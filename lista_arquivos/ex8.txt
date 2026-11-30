@@ -1,0 +1,153 @@
+# Relatório sobre a biblioteca Pandas
+
+A biblioteca Pandas é uma ferramenta da linguagem Python utilizada para manipular e analisar dados. Ela trabalha principalmente com estruturas chamadas Series e DataFrame.
+
+A Series é uma estrutura de dados de uma dimensão, parecida com uma lista. O DataFrame é uma estrutura de duas dimensões, parecida com uma tabela, possuindo linhas e colunas.
+
+Para utilizar o Pandas, é necessário instalar a biblioteca com o comando:
+
+pip install pandas
+
+Depois, ela deve ser importada no programa:
+
+import pandas as pd
+
+## Criação de um DataFrame
+
+O DataFrame pode ser criado a partir de um dicionário:
+
+import pandas as pd
+
+dados = {
+    "nome": ["Ana", "Bruno", "Carla"],
+    "idade": [20, 25, 30],
+    "cidade": ["Três Lagoas", "Campo Grande", "São Paulo"]
+}
+
+tabela = pd.DataFrame(dados)
+
+print(tabela)
+
+Nesse exemplo, cada chave do dicionário se torna uma coluna da tabela e cada lista se torna os valores dessa coluna.
+
+## Leitura de arquivos
+
+O Pandas permite ler arquivos CSV de forma simples:
+
+import pandas as pd
+
+tabela = pd.read_csv("produtos.csv")
+
+print(tabela)
+
+A função read_csv() lê o arquivo e transforma os dados em um DataFrame.
+
+## Principais funções
+
+### head()
+
+A função head() mostra as primeiras linhas do DataFrame.
+
+print(tabela.head())
+
+Por padrão, ela exibe as cinco primeiras linhas.
+
+### tail()
+
+A função tail() mostra as últimas linhas do DataFrame.
+
+print(tabela.tail())
+
+### info()
+
+A função info() apresenta informações sobre o DataFrame, como quantidade de linhas, colunas e tipos de dados.
+
+print(tabela.info())
+
+### describe()
+
+A função describe() mostra informações estatísticas das colunas numéricas, como média, valor mínimo, valor máximo e quartis.
+
+print(tabela.describe())
+
+### shape
+
+A propriedade shape mostra a quantidade de linhas e colunas do DataFrame.
+
+print(tabela.shape)
+
+### columns
+
+A propriedade columns mostra os nomes das colunas.
+
+print(tabela.columns)
+
+## Seleção de colunas
+
+É possível selecionar uma coluna pelo nome:
+
+print(tabela["nome"])
+
+Também é possível selecionar mais de uma coluna:
+
+print(tabela[["nome", "idade"]])
+
+## Filtro de dados
+
+É possível filtrar dados utilizando condições:
+
+print(tabela[tabela["idade"] > 20])
+
+Nesse exemplo, serão exibidos apenas os registros em que a idade é maior que 20.
+
+## Alteração de dados
+
+É possível criar uma nova coluna a partir de cálculos:
+
+tabela["dobro_idade"] = tabela["idade"] * 2
+
+print(tabela)
+
+Também é possível alterar valores de uma coluna:
+
+tabela["idade"] = tabela["idade"] + 1
+
+## Exclusão de colunas
+
+Para remover uma coluna, utiliza-se a função drop():
+
+tabela = tabela.drop("dobro_idade", axis=1)
+
+print(tabela)
+
+O parâmetro axis=1 indica que será removida uma coluna.
+
+## Salvando dados
+
+O Pandas permite salvar um DataFrame em um arquivo CSV:
+
+tabela.to_csv("novo_arquivo.csv", index=False)
+
+O parâmetro index=False evita que os números das linhas sejam salvos no arquivo.
+
+## Exemplo prático
+
+O exemplo abaixo lê um arquivo de produtos, calcula o preço médio e mostra apenas produtos com preço maior que 100:
+
+import pandas as pd
+
+produtos = pd.read_csv("produtos.csv")
+
+print(produtos.head())
+
+media_preco = produtos["preco"].mean()
+
+print("Preço médio:", media_preco)
+
+produtos_caros = produtos[produtos["preco"] > 100]
+
+print(produtos_caros)
+
+## Conclusão
+
+A biblioteca Pandas facilita o trabalho com dados em Python. Ela permite ler, filtrar, alterar, analisar e salvar informações de forma prática. Suas principais estruturas são a Series e o DataFrame, sendo o DataFrame muito utilizado para representar tabelas de dados.
