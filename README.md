@@ -15,4 +15,4 @@
 
 ## Organização
 
-Cada atividade está separada em uma pasta própria, contendo os arquivos `.py` das respectivas resoluções. Com excessão do cadastro_aluno.py
+Cada atividade está separada em uma pasta própria, contendo os arquivos `.py` das respectivas resoluções. Com exceção do cadastro_aluno.py
