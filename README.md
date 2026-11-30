@@ -1,6 +1,6 @@
 # Listas de Exercícios
 
-**Nome completo:** SEU NOME COMPLETO  
+**Nome completo:** Alexandre Silvério Damião dos Santos
 **Curso:** Análise e Desenvolvimento de Sistemas  
 **Instituição:** IFMS  
 
@@ -15,4 +15,4 @@
 
 ## Organização
 
-Cada atividade está separada em uma pasta própria, contendo os arquivos `.py` das respectivas resoluções.
+Cada atividade está separada em uma pasta própria, contendo os arquivos `.py` das respectivas resoluções. Com excessão do cadastro_aluno.py
